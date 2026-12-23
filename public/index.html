@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b4a63">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Grafik zamian · Ratownicy Łódź</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4a63'/%3E%3Crect x='7' y='8' width='18' height='3' rx='1.5' fill='%23fff'/%3E%3Crect x='7' y='14.5' width='12' height='3' rx='1.5' fill='%23fff' opacity='.6'/%3E%3Cpath d='M0 25h5v3H0zM6 25h5v3H6zM12 25h5v3h-5zM18 25h5v3h-5zM24 25h5v3h-5z' fill='%23d42a2a'/%3E%3Cpath d='M5 25h1v3H5zM11 25h1v3h-1zM17 25h1v3h-1zM23 25h1v3h-1z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zamiany">
+<style>
+  :root {
+    --paper: #f1f5f6; --ink: #13232d; --soft: #5a6a74; --rule: #d3dde2; --rule2: #e5ecef; --white: #fff;
+    --water: #0b4a63; --water2: #0f5e7d; --lane: #d42a2a; --today: #e3f1f7;
+    --oddam: #b3261e; --przyjme: #1b6e3a; --zamienie: #9a5200; --wknd: #e9eff2;
+    --gold: #b8860b; --gold-bg: #f6e9bf; --gold-ink: #4d3800;
+    --navy: #1f3a6e; --navy-bg: #e8edf6;
+    --fala: #2f5f93; --fala-bg: #eaf1f9; --zatoka: #1e6a60; --zatoka-bg: #e6f3f0; --styrska: #5e4891; --styrska-bg: #f0ecf7;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.4 "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 14px; }
+
+  /* top */
+  .top { padding: 18px 0 12px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.3px; }
+  .brand p { margin: 2px 0 0; color: var(--soft); font-size: 13px; }
+  .btns { display: flex; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 9px 14px; border-radius: 6px; font-weight: 600; font-size: 14px; text-decoration: none; line-height: 1.2; }
+  .btn.line { background: transparent; color: var(--ink); }
+  .btn.wide { width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+
+  /* toolbar */
+  .sticky { position: sticky; top: 0; z-index: 4; background: var(--paper); }
+  .bar { padding: 5px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .tabs { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--white); }
+  .tabs button { border: 0; background: none; padding: 10px 12px; min-height: 40px; font-size: 13px; border-right: 1px solid var(--rule); }
+  .tabs button:last-child { border-right: 0; }
+  .tabs button.on { background: var(--ink); color: #fff; }
+  .chk { font-size: 13px; color: var(--soft); display: inline-flex; gap: 8px; align-items: center; margin-left: auto; white-space: nowrap; padding: 10px 4px; cursor: pointer; }
+  .chk input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+  .count { font-size: 13px; color: var(--soft); }
+  .bell { display: inline-flex; align-items: center; gap: 6px; }
+  .bell svg { width: 16px; height: 16px; }
+  .alerts { list-style: none; padding: 0; margin: 10px 0 0; }
+  .alerts li { display: flex; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; margin-top: 6px; font-size: 13px; background: #fff; }
+  .daylist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .daylist button { border: 1px solid var(--rule); background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 13px; }
+  .row2 { display: flex; gap: 8px; align-items: center; }
+  .row2 input { flex: 1; }
+  .fresh { cursor: pointer; display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: #e7f3ec; color: #1b5e3a; font-size: 12px; font-weight: 600; }
+  .fresh i { width: 8px; height: 8px; border-radius: 50%; background: #2a9d5c; box-shadow: 0 0 0 3px rgba(42,157,92,.18); }
+  .fresh.old { background: #fbf0dc; color: #8a5300; } .fresh.old i { background: #d08a12; box-shadow: 0 0 0 3px rgba(208,138,18,.18); }
+  .fresh small { font-weight: 500; opacity: .8; }
+  .contact { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .contact a { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 12px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; min-height: 44px; }
+  .contact a.ms { background: #0866ff; color: #fff; } .contact a.fb { background: var(--white); color: var(--ink); border: 1px solid var(--rule); }
+  .contact svg { width: 18px; height: 18px; flex: none; }
+  .stalebtn { display: block; margin: 10px auto 0; }
+  .fbpost { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--white); font-size: 13px; }
+  .fbtxt { white-space: pre-wrap; color: var(--soft); margin-bottom: 6px; max-height: 140px; overflow: auto; }
+  .fbpost a { font-weight: 600; }
+  .chips { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .chips > span { min-width: 52px; font-size: 11px; font-weight: 600; color: var(--soft); text-transform: uppercase; letter-spacing: .4px; margin-right: 2px; }
+  .chip { border: 1px solid var(--rule); background: var(--white); border-radius: 999px; padding: 6px 13px; min-height: 36px; font-size: 13px; white-space: nowrap; transition: background .12s, border-color .12s; }
+  .chip:hover:not(.on) { border-color: #bdb8ad; }
+  .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip.p-fala.on { background: var(--fala); border-color: var(--fala); }
+  .chip.p-zatoka.on { background: var(--zatoka); border-color: var(--zatoka); }
+  .chip.p-styrska.on { background: var(--styrska); border-color: var(--styrska); }
+  .chip.prem { border-color: var(--gold); color: var(--gold-ink); background: var(--gold-bg); font-weight: 600; }
+  .chip.prem.on { background: var(--gold-ink); border-color: var(--gold-ink); color: #fff; }
+  .filt { width: 100%; font-size: 13px; padding: 7px 10px; border: 1px solid var(--ink); border-radius: 6px; background: var(--white); display: flex; gap: 8px; align-items: center; }
+  .filt b { font-weight: 600; }
+  .filt .linkbtn { padding: 4px; min-height: 0; margin-left: auto; color: var(--ink); }
+
+  /* roster */
+  .roster { margin: 0 0 30px; background: var(--white); border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 8px 8px; overflow: hidden; }
+  .row { display: grid; grid-template-columns: 54px repeat(var(--n, 3), minmax(0, 1fr)); border-top: 1px solid var(--rule2); }
+  .roster > .row:first-child, .roster > .month:first-child { border-top: 0; }
+  .head { background: var(--white); border: 1px solid var(--rule); border-radius: 8px 8px 0 0; }
+  .head { overflow: hidden; }
+  .head div { padding: 8px 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--soft); }
+  .head div.ph { color: var(--pc); background: var(--pb); border-top: 3px solid var(--pc); padding-top: 5px; }
+  .ph-fala { --pc: var(--fala); --pb: var(--fala-bg); } .ph-zatoka { --pc: var(--zatoka); --pb: var(--zatoka-bg); } .ph-styrska { --pc: var(--styrska); --pb: var(--styrska-bg); }
+  .date { padding: 8px 6px; border-right: 1px solid var(--rule2); text-align: center; line-height: 1.1; }
+  .date b { display: block; font-size: 18px; }
+  .date span { font-size: 11px; color: var(--soft); text-transform: uppercase; }
+  .row.we .date { background: var(--wknd); }
+  .row.today .date b { color: var(--oddam); }
+  .cell { padding: 5px; border-right: 1px solid var(--rule2); min-height: 48px; display: flex; flex-direction: column; gap: 4px; }
+  .cell:last-child { border-right: 0; }
+  .month { padding: 10px 10px 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--soft); background: var(--paper); border-top: 1px solid var(--rule); }
+  .fail { padding: 28px 16px; text-align: center; color: var(--soft); font-size: 14px; }
+  .fail .btn { margin-top: 12px; }
+
+  .e { text-align: left; border: 0; border-left: 3px solid var(--c); background: #f8f7f4; background: color-mix(in srgb, var(--c) 8%, white); padding: 4px 6px; border-radius: 3px; width: 100%; line-height: 1.2; }
+  .e .k { font-size: 12px; font-weight: 700; color: var(--c); }
+  .e .s { font-size: 12px; color: var(--ink); white-space: nowrap; }
+  .e .n { display: block; font-size: 11px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .e .fl { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+  .bdg { display: inline-block; font-size: 10px; line-height: 14px; font-weight: 700; padding: 0 4px; border-radius: 3px; white-space: nowrap; font-style: normal; }
+  .bdg.pm { background: var(--gold-bg); color: var(--gold-ink); box-shadow: inset 0 0 0 1px var(--gold); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .bdg.kr { background: var(--navy-bg); color: var(--navy); }
+  .bdg.pl { color: var(--oddam); box-shadow: inset 0 0 0 1px var(--oddam); background: #fff; text-transform: uppercase; letter-spacing: .3px; }
+  .e.taken .bdg { background: #ececea; color: #5f5f5f; box-shadow: none; }
+  .e.taken { --c: #9a9a9a !important; background: #f2f2f0; }
+  .e.taken .k, .e.taken .s { text-decoration: line-through; color: #8a8a8a; }
+  .e.match { box-shadow: inset 0 0 0 1px var(--c); }
+  .more { display: block; width: 100%; padding: 12px; border: 0; border-top: 1px solid var(--rule); background: var(--white); color: var(--soft); font-size: 14px; }
+  .key { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 12px; color: var(--soft); margin: 10px 2px 0; }
+  .key i { display: inline-block; width: 10px; height: 10px; border-left: 3px solid var(--c); background: #f4f2ee; background: color-mix(in srgb, var(--c) 12%, white); margin-right: 5px; vertical-align: -1px; }
+  .key i.box { width: 14px; border: 1px solid var(--ink); border-left: 3px solid var(--ink); background: #fff; }
+  .key i.pool { width: 14px; border: 0; border-top: 3px solid var(--pc); background: var(--pb); }
+  .key .bdg { margin-right: 5px; }
+  footer { color: var(--soft); font-size: 12px; padding: 0 2px 30px; }
+  footer p { margin: 10px 0 0; }
+
+  /* sheets */
+  dialog { border: 0; padding: 0; border-radius: 10px; width: min(480px, 100vw - 20px); max-height: calc(100vh - 30px); max-height: calc(100dvh - 30px); color: var(--ink); background: var(--white); box-shadow: 0 10px 40px rgba(0,0,0,.18); }
+  dialog::backdrop { background: rgba(20,20,20,.35); }
+  .sh { padding: 18px; }
+  .sh h3 { margin: 0 0 4px; font-size: 18px; }
+  .sh .sub { color: var(--soft); font-size: 13px; margin: 0 0 6px; }
+  .f { display: block; margin-top: 14px; }
+  .f > span { display: block; font-size: 12px; font-weight: 600; color: var(--soft); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .4px; }
+  input, textarea, select { font: inherit; font-size: 16px; width: 100%; padding: 10px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink); }
+  input[type=date] { -webkit-appearance: none; appearance: none; min-height: 44px; display: block; text-align: left; }
+  input[type=date]::-webkit-date-and-time-value { text-align: left; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
+  textarea { min-height: 120px; resize: vertical; }
+  .seg { display: flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .seg button { flex: 1; border: 0; border-right: 1px solid var(--rule); background: #fff; padding: 9px 4px; min-height: 40px; font-size: 14px; }
+  .seg button:last-child { border-right: 0; }
+  .seg button.on { background: var(--ink); color: #fff; }
+  .seg button small { display: block; font-size: 11px; opacity: .7; }
+  .opts { display: flex; gap: 8px 18px; flex-wrap: wrap; }
+  .opts label { display: inline-flex; gap: 8px; align-items: center; font-size: 15px; min-height: 40px; cursor: pointer; }
+  .opts input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+  .seg.wrap button { font-size: 13px; line-height: 1.15; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .foot { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 18px; }
+  .err { color: var(--oddam); font-size: 13px; margin-top: 10px; min-height: 18px; }
+  small.hint { display: block; }
+  .hint { font-size: 12px; color: var(--soft); margin-top: 6px; }
+  .pv { margin-top: 10px; border: 1px solid var(--rule); border-radius: 6px; }
+  .pv:empty { display: none; }
+  .pr { display: flex; align-items: center; gap: 10px; padding: 6px 9px; min-height: 44px; border-top: 1px solid var(--rule2); font-size: 14px; }
+  .pr:first-child { border-top: 0; }
+  .pr input[type=checkbox] { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--ink); }
+  .pr em { font-style: normal; color: var(--soft); font-size: 12px; }
+  .pr.off { color: #9a9a9a; background: #f6f6f4; }
+  .pr select { width: auto; padding: 4px 6px; margin-left: auto; font-size: 16px; }
+  .detail { margin: 12px 0 0; display: grid; grid-template-columns: 90px 1fr; gap: 6px 10px; font-size: 14px; }
+  .detail dt { color: var(--soft); }
+  .detail dd { margin: 0; overflow-wrap: anywhere; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--c); border-left: 3px solid var(--c); padding-left: 6px; }
+  .status { margin-top: 14px; padding: 10px; border-radius: 6px; background: #f2f2f0; font-size: 14px; }
+  .linkbtn { border: 0; background: none; padding: 10px 4px; min-height: 40px; color: var(--soft); text-decoration: underline; font-size: 13px; }
+  .status .linkbtn { padding: 6px 4px; min-height: 0; }
+  .linkbtn.red { color: var(--oddam); }
+  .adm { margin-top: 8px; border-top: 1px solid var(--rule2); }
+  .copy { font-family: ui-monospace, Menlo, monospace; font-size: 14px; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 10px; white-space: pre-wrap; margin-top: 10px; }
+  .toast { position: fixed; left: 50%; bottom: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: .2s; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 6px; font-size: 14px; z-index: 20; max-width: calc(100vw - 30px); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .hidden { display: none !important; }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 0 8px; }
+    /* only the column header sticks; the toolbar scrolls away */
+    .sticky { display: contents; }
+    .head { position: sticky; top: 0; z-index: 4; }
+    .row { grid-template-columns: 42px repeat(var(--n, 3), minmax(0, 1fr)); }
+    .head div { padding: 7px 5px; font-size: 11px; letter-spacing: .2px; }
+    .cell { padding: 3px; }
+    .e { padding: 3px 4px; }
+    .date b { font-size: 16px; }
+    .chk { margin-left: 0; }
+    .btn { padding: 8px 11px; }
+    .tabs button { padding: 10px 9px; }
+    .chip { padding: 6px 11px; }
+    /* filters: one swipeable line each instead of wrapping */
+    .chips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-right: -8px; padding-right: 8px; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips > span { min-width: 46px; }
+    .bar { padding: 4px 0; }
+    .top { padding: 14px 0 8px; }
+        .btns { width: 100%; display: grid; grid-template-columns: 42px 42px 1fr; gap: 8px; }
+    .tabs { display: flex; width: 100%; } .tabs button { flex: 1; }
+    .btns .btn { white-space: nowrap; padding: 8px 6px; font-size: 14px; min-height: 42px; }
+  }
+  .brand h1 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .help { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--rule); background: var(--white); color: var(--soft); font-size: 14px; font-weight: 700; line-height: 1; padding: 0; display: inline-grid; place-items: center; cursor: pointer; }
+  .howlink { border: 0; background: none; padding: 0; font: inherit; color: #0b4fd6; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .howlink.me { color: var(--ink); text-decoration: none; font-weight: 600; white-space: nowrap; }
+  #formMe .end { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+  #formMe .end .btn { flex: 1; }
+  #dlgNote .end { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  #dlgNote .end .btn { flex: 1; }
+  .btns .btn.ico { width: 42px; min-width: 0; padding: 0; }
+  .btn.ico svg { width: 18px; height: 18px; }
+  .btn.ico.ok { background: #e7f3ec; border-color: #2a9d5c; color: #1b5e3a; }
+  .pastehint { display: block; width: 100%; text-align: left; margin: 8px 0 4px; padding: 10px 12px; border: 1px dashed var(--rule); border-radius: 8px; background: var(--white); font-size: 13px; color: var(--soft); cursor: pointer; }
+  .pastehint u { color: var(--ink); font-weight: 600; }
+  .help:hover { color: var(--ink); border-color: var(--ink); }
+  .btns .btn { min-width: 96px; }
+  dialog.small { width: min(340px, 100vw - 32px); }
+  .intro { text-align: center; }
+  .slides { min-height: 210px; }
+  .slides section { display: none; padding: 6px 4px 0; }
+  .slides section.on { display: block; animation: sl .18s ease-out; }
+  @keyframes sl { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+  .slides .ico { width: 56px; height: 56px; margin: 6px auto 14px; border-radius: 50%; background: var(--today); color: var(--water); display: grid; place-items: center; }
+  .slides .ico svg { width: 26px; height: 26px; }
+  .slides b { display: block; font-size: 17px; line-height: 1.3; }
+  .slides p { margin: 8px 0 0; color: var(--soft); font-size: 14px; line-height: 1.45; }
+  .intro .cta { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #eef4ff; color: #1c3d7a; font-size: 13px; }
+  .intro .cta a { font-weight: 700; color: #0b4fd6; }
+  .intro .share { width: 100%; margin-top: 10px; }
+  .dots { display: flex; justify-content: center; gap: 6px; margin: 16px 0 4px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); transition: width .15s; }
+  .dots i.on { background: var(--water); width: 18px; border-radius: 4px; }
+  .intro .end { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+
+  /* ===== design pass: pool band + lane rope, cool tile paper, Onest ===== */
+  body { font-size: 15px; letter-spacing: -.005em; }
+  .band { background: var(--water); color: #fff; position: relative; }
+  .band .top { padding: 20px 0 16px; align-items: flex-end; }
+  .lane { height: 7px; background:
+      repeating-linear-gradient(90deg, var(--lane) 0 13px, var(--water) 13px 15px, #fff 15px 28px, var(--water) 28px 30px); }
+  .titlerow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { flex: 1 1 340px; min-width: 0; }
+  .brand h1 { font-size: 30px; font-weight: 800; letter-spacing: -.035em; line-height: 1; display: block; }
+  .brand p { color: rgba(255,255,255,.72); font-size: 13.5px; margin-top: 7px; }
+  .band .howlink { color: #fff; font-weight: 600; text-decoration-color: rgba(255,255,255,.45); }
+  .me { display: inline-flex; align-items: center; gap: 7px; border: 0; background: rgba(255,255,255,.1); color: #fff; border-radius: 999px; padding: 3px 11px 3px 3px; min-height: 34px; font-size: 13px; font-weight: 600; max-width: 55%; }
+  .me b { width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--water); display: grid; place-items: center; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; flex: none; }
+  .me span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .me.anon { background: #fff; color: var(--water); padding-left: 11px; } .me.anon b { display: none; }
+  .me:hover { background: rgba(255,255,255,.18); } .me.anon:hover { background: #e9f4f8; }
+  .band .fresh { background: rgba(255,255,255,.1); color: #c9f0da; margin-top: 12px; }
+  .band .fresh i { background: #3fd081; box-shadow: 0 0 0 3px rgba(63,208,129,.22); }
+  .band .fresh.old { background: rgba(255,196,86,.14); color: #ffd98c; } .band .fresh.old i { background: #ffb938; box-shadow: 0 0 0 3px rgba(255,185,56,.22); }
+  .band .btn { background: #fff; color: var(--water); border-color: #fff; border-radius: 10px; font-weight: 700; }
+  .band .btn.line { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+  .band .btn.line:hover { background: rgba(255,255,255,.1); }
+  .band .btn.ico { width: 42px; padding: 0; }
+  .band .btn.ico svg { width: 18px; height: 18px; }
+  .btn { border-radius: 8px; }
+  .sticky { padding-top: 12px; }
+  .tabs, .seg { border-radius: 9px; }
+  .tabs button.on, .seg button.on { background: var(--ink); }
+  .chips > span { text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--soft); }
+  .chip { min-height: 34px; }
+  /* roster */
+  .head { border-radius: 10px 10px 0 0; }
+  .head div { text-transform: none; letter-spacing: -.01em; font-size: 13.5px; font-weight: 700; padding: 9px 9px 8px; }
+  .roster { border-radius: 0 0 10px 10px; }
+  .month { text-transform: none; letter-spacing: -.01em; font-size: 15px; font-weight: 800; color: var(--ink); padding: 10px 10px 7px; }
+  .month::first-letter { text-transform: uppercase; }
+  .date b { font-weight: 700; letter-spacing: -.02em; }
+  .date span { letter-spacing: .03em; font-weight: 500; }
+  .row.today { background: var(--today); }
+  .row.today .date { background: var(--water); color: #fff; }
+  .row.today .date b { color: #fff; } .row.today .date span { color: rgba(255,255,255,.8); font-weight: 700; }
+  .row.empty .cell { min-height: 0; padding-top: 0; padding-bottom: 0; }
+  .row.empty .date { display: flex; align-items: baseline; justify-content: center; gap: 4px; padding: 5px 4px; }
+  .row.empty .date b { display: inline; font-size: 13px; color: var(--soft); font-weight: 600; }
+  .row.empty .date span { font-size: 10px; }
+  .row.empty.today .date b { color: #fff; }
+  .e { border-radius: 6px; border-left-width: 3px; padding: 5px 7px; transition: transform .08s ease; }
+  .e:active { transform: scale(.98); }
+  .e .k { font-size: 12.5px; letter-spacing: -.01em; }
+  .e .s { font-weight: 500; }
+  .e .n { color: #4a5961; margin-top: 1px; }
+  .more { font-weight: 600; color: var(--water); }
+  /* legend */
+  .key { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 16px; font-size: 12.5px; margin: 14px 2px 0; padding: 12px 14px; background: var(--white); border: 1px solid var(--rule); border-radius: 10px; }
+  .key > span { display: flex; align-items: center; }
+  footer { font-size: 12.5px; line-height: 1.5; max-width: 640px; }
+  .f > span { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--ink); }
+  dialog { border-radius: 14px; }
+  .sh h3 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+  :focus-visible { outline: 2px solid var(--water2); outline-offset: 2px; }
+  @media (max-width: 560px) {
+    .band .top { padding: 14px 0 12px; gap: 12px; }
+    .brand { flex-basis: 100%; }
+    .brand h1 { font-size: 26px; }
+    .brand p { font-size: 13px; }
+    .band .btns { grid-template-columns: 42px 42px 1fr; }
+    .sticky { padding-top: 0; }
+    .bar:first-child { padding-top: 10px; }
+    .head div { font-size: 12.5px; padding: 8px 5px 7px; }
+    .row.empty .date { flex-direction: row; padding: 4px 2px; }
+    .key { grid-template-columns: 1fr 1fr; gap: 8px 10px; font-size: 12px; padding: 10px 12px; }
+  }
+  @media (min-width: 561px) { .titlerow { justify-content: flex-start; gap: 16px; } .band .btns { align-self: flex-end; } }
+  @media (prefers-reduced-motion: reduce) { .e { transition: none; } .toast { transition: none; } }
+
+  /* ===== pass 2 ===== */
+  .pastehint { border-style: solid; border-color: var(--rule); background: var(--paper); color: var(--soft); border-radius: 10px; padding: 11px 13px; }
+  .pastehint b { color: var(--ink); font-weight: 700; }
+  .pastehint u { color: var(--water); text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+  .intro .cta { background: var(--today); color: var(--water); border-radius: 12px; }
+  .intro .cta a { color: var(--water); }
+  .slides b { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+  .dots i { transition: width .18s ease, background .18s ease; }
+  .toast { border-radius: 10px; background: var(--ink); box-shadow: 0 8px 24px rgba(19,35,45,.25); font-weight: 500; }
+  .tabs button { font-weight: 500; } .tabs button.on { font-weight: 600; }
+  .chip.on { font-weight: 600; }
+  .e:hover { filter: brightness(.98); }
+  .e.match { box-shadow: inset 0 0 0 1.5px var(--c); }
+  .bdg { border-radius: 4px; padding: 0 5px; }
+  .count { font-weight: 500; }
+  dialog::backdrop { background: rgba(11,40,54,.45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+  footer { padding-top: 6px; }
+  footer p:first-child { color: var(--ink); }
+  @media (max-width: 560px) {
+    .head { box-shadow: 0 1px 0 var(--rule), 0 6px 12px -8px rgba(19,35,45,.25); }
+  }
+  .sharebig { margin: 12px 0 2px; min-height: 46px; font-size: 15px; background: var(--water); border-color: var(--water); border-radius: 10px; }
+  .dlinks { display: flex; justify-content: center; gap: 4px 18px; flex-wrap: wrap; margin-top: 8px; }
+  .dlinks .linkbtn { padding: 8px 2px; }
+  .copy { overflow-wrap: anywhere; }
+  .refbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: flex; align-items: center; gap: 12px; padding: 10px max(14px, calc((100vw - 880px) / 2 + 14px)); padding-bottom: calc(10px + env(safe-area-inset-bottom)); background: var(--water); color: #fff; box-shadow: 0 -6px 20px rgba(11,40,54,.18); }
+  .refbar::before { content: ""; position: absolute; left: 0; right: 0; top: -5px; height: 5px; background: repeating-linear-gradient(90deg, var(--lane) 0 13px, var(--water) 13px 15px, #fff 15px 28px, var(--water) 28px 30px); }
+  .refbar p { margin: 0; flex: 1; font-size: 13.5px; line-height: 1.35; font-weight: 500; }
+  .refbar .btn { background: #fff; color: var(--water); border-color: #fff; border-radius: 10px; font-weight: 700; white-space: nowrap; flex: none; }
+  body.hasbar { padding-bottom: calc(var(--barh, 86px) + 8px); }
+  /* keep Netlify's badge visible, just above the bar instead of on top of it */
+  body.hasbar #nl-badge-frame { bottom: calc(var(--barh, 86px) + 6px) !important; transition: none !important; }
+  body.hasbar .toast { bottom: calc(var(--barh, 86px) + 16px); }
+  @media (max-width: 560px) { .row.empty .date span { font-size: 9.5px; letter-spacing: 0; } }
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="titlerow"><h1>Grafik zamian</h1><button type="button" class="me" id="btnMe"><b id="meAv"></b><span id="meTxt">Wpisz się</span></button></div>
+      <p>Ratownicy z Fali, Zatoki Sportu i Styrskiej · <button type="button" class="howlink" id="btnHow">Jak to działa?</button></p>
+      <div class="fresh hidden" id="fresh"><i></i><span id="freshTxt"></span></div>
+    </div>
+    <div class="btns">
+      <button class="btn line ico bell" id="btnPush" aria-label="Alerty" title="Alerty — powiadomienia o zmianach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+      <button class="btn line ico" id="btnCopy" aria-label="Skopiuj link" title="Skopiuj link do strony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
+      <button class="hidden" id="btnPaste" type="button"></button>
+      <button class="btn" id="btnAdd">+ Dodaj wpis</button>
+    </div>
+  </div>
+</div><div class="lane" aria-hidden="true"></div></header>
+<div class="wrap">
+
+  <div class="sticky">
+    <div class="bar">
+      <div class="tabs" id="typeTabs" role="group" aria-label="Typ wpisów"></div>
+      <button type="button" class="chip prem" id="premTgl" aria-pressed="false">Premia</button>
+      <span class="count" id="count" aria-live="polite"></span>
+      <label class="chk"><input type="checkbox" id="showTaken"> pokaż zajęte</label>
+    </div>
+    <div class="bar"><div class="chips" id="poolChips" role="group" aria-label="Basen"></div></div>
+    <div class="bar"><div class="chips" id="shiftChips" role="group" aria-label="Zmiana"></div></div>
+    <div class="bar hidden" id="filt"></div>
+    <div class="row head" id="head"></div>
+  </div>
+
+  <div class="roster" id="roster"></div>
+
+  <div class="key">
+    <span style="--c:var(--oddam)"><i></i>Oddam — szuka zastępstwa</span>
+    <span style="--c:var(--przyjme)"><i></i>Przyjmę — chce dodatkową zmianę</span>
+    <span style="--c:var(--zamienie)"><i></i>Zamienię — chce się zamienić</span>
+    <span><b class="bdg pm">PREMIA</b>premia lub dopłata</span>
+    <span><b class="bdg kr">kier.</b>z funkcją kierownika</span>
+    <span><b class="bdg pl">pilne</b>pilne</span>
+    <span><i class="box"></i>ramka: ktoś inny szuka dokładnie tego</span>
+  </div>
+  <footer>
+    <p>Znasz kogoś z ekipy, kto jeszcze tego nie używa? <button type="button" class="linkbtn" id="footShare" style="padding:0;min-height:0;color:var(--ink);font-weight:600">Wyślij mu link</button></p>
+    <p>Rano 6–14 · Popo 14–22. Wpisy z minionych dni znikają same. Kliknij wpis, żeby zobaczyć szczegóły albo go wziąć.</p>
+    <p>Nie możesz usunąć swojego wpisu? Napisz na grupie — administrator go usunie.</p>
+    <p id="syncInfo" class="hidden"></p>
+    <p>Strona liczy wejścia (urządzenie, przybliżone miasto, czas i imię, jeśli je wpiszesz), żeby było wiadomo, czy jest przydatna.</p>
+  </footer>
+</div>
+
+<div class="refbar hidden" id="refBar" role="region" aria-label="Wyślij grafik">
+  <p id="refTxt">Wyślij grafik ekipie — wtedy każdy z nas szybciej znajdzie zastępstwo.</p>
+  <button type="button" class="btn" id="refBtn">Wyślij znajomym</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- detail -->
+<dialog id="dlgIntro" class="small"><div class="sh intro">
+  <div class="slides" id="slides">
+    <section><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3M13 14h3M8 17h3"/></svg></div><b>Wszystkie zmiany z grupy w jednym miejscu</b><p>Posty z Facebooka dodają się tu same kilka razy dziennie. Nie musisz przewijać grupy.</p></section>
+    <section><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div><b>Bierzesz zmianę? Kliknij „Biorę”</b><p>Wpis znika z wolnych, więc nikt nie pisze na darmo. Potem napisz do autora — jest przycisk Messengera.</p></section>
+    <section><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></div><b>Nieaktualne? Jedno kliknięcie</b><p>Otwórz wpis i zgłoś „nieaktualne”. Grafik jest tak dobry, jak wszyscy o niego dbają.</p></section>
+    <section><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><b>Alerty na telefon</b><p>Ustaw, czego szukasz, a dostaniesz powiadomienie, gdy ktoś to odda.</p><p class="cta">Przydaje się? Wyślij reszcie ratowników albo daj łapkę pod postem na <a href="https://www.facebook.com/groups/YOUR_GROUP_ID" target="_blank" rel="noopener" id="introFb">grupie</a>.</p><button class="btn line share" id="introShare" type="button">Wyślij znajomym ratownikom</button></section>
+  </div>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="end"><button class="linkbtn" id="introSkip" type="button">Pomiń</button><button class="btn" id="introOk" type="button">Dalej</button></div>
+</div></dialog>
+<dialog id="dlgMe" class="small"><form class="sh" id="formMe" novalidate>
+  <h3>Kim jesteś?</h3>
+  <p class="sub">Żeby było wiadomo, kto bierze i dodaje zmiany, i nikt anonimowo nie mieszał w grafiku. Wpisujesz raz, potem uzupełnia się samo.</p>
+  <label class="f"><span>Imię i nazwisko</span><input id="meName" maxlength="60" autocomplete="name" placeholder="np. Jan Kowalski"></label>
+  <div class="err" id="meErr"></div>
+  <div class="end"><button type="submit" class="btn" id="meOk">Gotowe</button></div>
+</form></dialog>
+<dialog id="dlgNote" class="small"><div class="sh">
+  <p class="sub">Zrobiłem tę stronę sam, za darmo i poświęciłem na nią sporo czasu. Byłoby mi bardzo miło, gdyby trafiła do Twoich znajomych ratowników, np. przez Messengera. 🙌</p>
+  <div class="end"><button class="btn" id="noteShare" type="button">Wyślij znajomym</button></div>
+</div></dialog>
+<dialog id="dlgDetail"><div class="sh" id="detailBody"></div></dialog>
+
+<!-- add -->
+<dialog id="dlgAdd"><form class="sh" id="formAdd" novalidate>
+  <div id="addForm">
+    <h3>Nowy wpis</h3>
+    <button type="button" class="pastehint" id="addPaste"><b>Masz post z grupy?</b> <u>Wklej go</u>, a daty i zmiany odczytają się same</button>
+    <div class="f" role="group" aria-labelledby="lType"><span id="lType">Typ</span><div class="seg" data-k="type"></div></div>
+    <div class="f" role="group" aria-labelledby="lPool"><span id="lPool">Basen</span><div class="seg" data-k="pool"></div></div>
+    <label class="f"><span>Dzień</span><input type="date" id="fDate"></label>
+    <div class="f" role="group" aria-labelledby="lShift"><span id="lShift">Zmiana</span><div class="seg" data-k="shift"></div>
+      <input id="fShiftX" class="hidden" placeholder="np. 7-9" maxlength="30" aria-label="Godziny zmiany" style="margin-top:6px"></div>
+    <div class="f hidden" id="toWrap" role="group" aria-labelledby="lTo"><span id="lTo">Na zmianę</span><div class="seg" data-k="toShift"></div>
+      <input id="fToX" class="hidden" placeholder="np. 6-10" maxlength="30" aria-label="Godziny zmiany, na którą chcesz się zamienić" style="margin-top:6px"></div>
+    <div class="f" role="group" aria-labelledby="lKier"><span id="lKier">Kierownik</span><div class="seg wrap" data-k="kier"></div></div>
+    <div class="f" role="group" aria-labelledby="lExtra"><span id="lExtra">Dodatkowo</span>
+      <div class="opts">
+        <label><input type="checkbox" id="fPremia"> Premia / dopłata</label>
+        <label><input type="checkbox" id="fPilne"> Pilne</label>
+      </div>
+      <label class="f hidden" id="premiaWrap" style="margin-top:6px"><span>Kwota (opcjonalnie)</span><input id="fPremiaTxt" maxlength="20" placeholder="do ustalenia"><small class="hint">Wpisz tylko, jeśli dopłacasz konkretną kwotę, np. „+50 zł”. Puste = „PREMIA”.</small></label>
+    </div>
+    <label class="f"><span>Imię i nazwisko</span><input id="fName" maxlength="60" autocomplete="name"></label>
+    <div class="two">
+      <label class="f"><span>Kontakt</span><input id="fContact" maxlength="80" placeholder="opcjonalnie"><small class="hint">Widoczne dla każdego, kto ma link do strony.</small></label>
+      <label class="f"><span>Uwagi</span><input id="fNote" maxlength="200" placeholder="opcjonalnie"></label>
+    </div>
+    <div class="err" id="addErr"></div>
+    <div class="foot">
+      <button type="button" class="btn line" data-close>Anuluj</button>
+      <button type="submit" class="btn" id="addOk">Dodaj wpis</button>
+    </div>
+  </div>
+  <div id="addDone" class="hidden">
+    <h3>Dodano</h3>
+    <p class="sub">Wyślij wpis znajomym ratownikom — szybciej ktoś go weźmie. Dostaną link prosto do Twojego wpisu.</p>
+    <button type="button" class="btn wide sharebig" id="shareEntry">Wyślij znajomym</button>
+    <div class="copy" id="postOut"></div>
+    <div class="foot">
+      <button type="button" class="btn line" data-close>Zamknij</button>
+      <button type="button" class="btn line" id="copyTxt">Kopiuj tekst</button>
+      <a class="btn line" id="openGroup" target="_blank" rel="noopener">Wrzuć na grupę</a>
+    </div>
+  </div>
+</form></dialog>
+
+<!-- alerts -->
+<dialog id="dlgPush"><form class="sh" id="formPush" novalidate>
+  <h3>Alerty o nowych zmianach</h3>
+  <p class="sub">Ustaw, czego szukasz — telefon da znać, gdy pojawi się pasujący wpis (ze strony albo z grupy).</p>
+  <div id="pushUnsup" class="hint hidden"></div>
+  <div id="pushMine"></div>
+  <div id="pushForm">
+    <div class="f" role="group" aria-labelledby="aT"><span id="aT">Typ wpisu</span><div class="seg wrap" id="aTypes"></div></div>
+    <div class="f" role="group" aria-labelledby="aP"><span id="aP">Basen</span><div class="seg" id="aPools"></div></div>
+    <div class="f" role="group" aria-labelledby="aS"><span id="aS">Zmiana</span><div class="seg wrap" id="aShift"></div></div>
+    <div class="f" role="group" aria-labelledby="aD"><span id="aD">Dni</span><div class="seg" id="aDmode"></div>
+      <div id="aDays" class="hidden"><div class="row2" style="margin-top:6px"><input type="date" id="aDay" aria-label="Dzień"><button type="button" class="btn line" id="aDayAdd">Dodaj dzień</button></div><div class="daylist" id="aDayList"></div></div>
+      <div id="aRange" class="hidden two" style="margin-top:6px"><label class="f" style="margin-top:0"><span>Od</span><input type="date" id="aFrom"></label><label class="f" style="margin-top:0"><span>Do</span><input type="date" id="aTo"></label></div>
+    </div>
+    <div class="opts f"><label><input type="checkbox" id="aPremia"> tylko z premią</label></div>
+  </div>
+  <div class="err" id="pushErr"></div>
+  <div class="foot">
+    <button type="button" class="linkbtn" id="pushTest" style="margin-right:auto">Wyślij próbne</button>
+    <button type="button" class="btn line" data-close>Zamknij</button>
+    <button type="submit" class="btn" id="pushOk">Zapisz alert</button>
+  </div>
+</form></dialog>
+
+<!-- paste -->
+<dialog id="dlgPaste"><form class="sh" id="formPaste" novalidate>
+  <h3>Wklej post z grupy</h3>
+  <p class="sub">Skopiuj treść posta z Facebooka i wklej poniżej. Daty i zmiany odczytają się same.</p>
+  <label class="f"><span>Autor posta</span><input id="pName" maxlength="60" placeholder="np. Małgorzata Jaguś"></label>
+  <label class="f"><span>Treść</span><textarea id="pText" placeholder="Przyjmę 9.11 fala 17-22&#10;10.11 fala rano&#10;Zamienię 14.11 fala popo na rano"></textarea></label>
+  <div class="pv" id="pv"></div>
+  <div class="hint hidden" id="pvNone">Nie widzę dat. Post powinien wyglądać np. tak: „Oddam 12.11 fala popo”.</div>
+  <div class="hint">Wpisy wklejone przez Ciebie możesz usuwać tylko Ty i administrator.</div>
+  <div class="err" id="pasteErr"></div>
+  <div class="foot">
+    <button type="button" class="btn line" data-close>Anuluj</button>
+    <button type="submit" class="btn" id="pasteOk" disabled>Dodaj</button>
+  </div>
+</form></dialog>
+
+<script src="parse.js"></script>
+<script>
+const GROUP_URL = "https://www.facebook.com/groups/YOUR_GROUP_ID/";
+const API = "/api/entries";
+const MAX_DAYS = 180;
+const DAYS = ["nd", "pn", "wt", "śr", "czw", "pt", "sob"];
+const MONTHS = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"];
+const POOLS = ["fala", "zatoka", "styrska"];
+const POOL_SHORT = { fala: "Fala", zatoka: "Zatoka", styrska: "Styrska" };
+const ACTION = { oddam: "Biorę tę zmianę", przyjme: "Oddaję swoją", zamienie: "Zamieniam się" };
+const NET_ERR = "Brak połączenia. Sprawdź internet i spróbuj ponownie.";
+
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+if (!ls.get("zm_token")) ls.set("zm_token", (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now()) + "-zm");
+ls.del("zm_mine"); ls.del("zm_took"); // ownership now comes from the server
+const token = () => ls.get("zm_token", "");
+// share-link code: links I send carry ?od=<code>; someone opening one is credited to me
+if (!ls.get("zm_ref", "")) ls.set("zm_ref", Array.from(crypto.getRandomValues(new Uint8Array(8)), (x) => "abcdefghijkmnpqrstuvwxyz23456789"[x % 32]).join(""));
+const MYREF = ls.get("zm_ref", "");
+const FROM = (() => { const q = new URLSearchParams(location.search), f = q.get("od") || "";
+  if (f) { q.delete("od"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); }
+  return /^[a-z0-9]{6,12}$/.test(f) && f !== MYREF ? f : ""; })();
+const shareUrl = (hash = "") => `${location.origin}/?od=${MYREF}${hash}`;
+
+// Polish plural: plural(5, "wpis", "wpisy", "wpisów") -> "wpisów"
+function plural(n, one, few, many) {
+  if (n === 1) return one;
+  const d = n % 10, h = n % 100;
+  return d >= 2 && d <= 4 && !(h >= 12 && h <= 14) ? few : many;
+}
+
+// pool filter is remembered on this device (empty = all pools)
+const savedPools = (() => { const v = ls.get("zm_pools", []); return Array.isArray(v) ? POOLS.filter((p) => v.includes(p)) : []; })();
+const S = { entries: [], type: "all", premia: false, pools: savedPools.length === POOLS.length ? [] : savedPools, showTaken: false, days: 28, loaded: false, failed: false };
+// shift filter: rano 6–14, popo 14–22, part shifts (e.g. 15–22) count for the shift they mostly cover
+const SHIFT_F = [["", "Wszystkie"], ["rano", "Rano 6–14"], ["popo", "Popo 14–22"], ["part", "Niepełna"]];
+S.shift = ["rano", "popo", "part"].includes(ls.get("zm_shift", "")) ? ls.get("zm_shift", "") : "";
+// entries with no hours given show in every shift filter
+const shiftOk = (e) => { if (!S.shift) return true; const sl = shiftSlots(e.shift); return !sl.size || sl.has(S.shift); };
+const shownPools = () => (S.pools.length ? S.pools : POOLS);
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const shiftTxt = (s) => !s ? "" : SHIFT_HOURS[s] ? `${s} ${SHIFT_HOURS[s]}` : s;
+const fmtDate = (s) => { const d = new Date(s + "T12:00:00"); return `${DAYS[d.getDay()]} ${d.getDate()}.${String(d.getMonth() + 1).padStart(2, "0")}`; };
+const premiaLabel = (e) => e.premiaText || "PREMIA";
+function badges(e) {
+  const b = [e.premia && `<b class="bdg pm">${esc(premiaLabel(e))}</b>`, e.kierownik && `<i class="bdg kr">kier.</i>`, e.pilne && `<i class="bdg pl">pilne</i>`].filter(Boolean);
+  return b.length ? `<span class="fl">${b.join("")}</span>` : "";
+}
+const startHour = (s) => { if (s === "rano" || s === "cały dzień") return 6; if (s === "popo") return 14; if (s === "wieczór") return 18; const h = parseFloat(String(s).replace(",", ".")); return isNaN(h) ? 99 : h; };
+
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 3500); }
+
+// disables the button while fn runs, so a double tap can't send twice
+async function busy(btn, fn) {
+  if (btn.dataset.busy) return;
+  btn.dataset.busy = "1"; btn.disabled = true;
+  try { return await fn(); } finally { delete btn.dataset.busy; btn.disabled = false; }
+}
+
+// freshness: when Facebook posts were last copied in (top pill + footer), refreshed every minute
+let SYNC = null;
+function agoTxt(t) {
+  const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if (m < 1) return "przed chwilą"; if (m < 60) return `${m} min temu`;
+  const h = Math.floor(m / 60); return h < 24 ? `${h} h ${m % 60 ? (m % 60) + " min " : ""}temu` : `${Math.floor(h / 24)} dni temu`;
+}
+function drawFresh() {
+  const el = $("#fresh");
+  if (!SYNC?.enabled || !SYNC.syncedAt) { el.classList.add("hidden"); return; }
+  const t = new Date(SYNC.syncedAt).getTime(), old = Date.now() - t > 6 * 36e5;
+  const d = new Date(t), now = new Date();
+  const hm = d.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
+  const day = d.toDateString() === now.toDateString() ? "" : d.toDateString() === new Date(now - 864e5).toDateString() ? "wczoraj " : d.toLocaleDateString("pl-PL", { day: "numeric", month: "numeric" }) + " ";
+  $("#freshTxt").textContent = `Ostatnia synchronizacja z grupą: ${day}${hm}`;
+  el.classList.toggle("old", old); el.classList.remove("hidden");
+}
+async function syncInfo() {
+  try {
+    SYNC = await (await fetch("/api/sync", { cache: "no-store" })).json();
+    if (!SYNC.enabled) return;
+    const el = $("#syncInfo");
+    const t = SYNC.syncedAt ? new Date(SYNC.syncedAt) : null;
+    const when = t ? t.toLocaleString("pl-PL", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : "jeszcze nie";
+    el.textContent = `Posty z grupy na Facebooku dodają się same, mniej więcej co godzinę. Ostatnia synchronizacja: ${when}. Coś jest już nieaktualne? Otwórz wpis i kliknij „Nieaktualne”.`;
+    el.classList.remove("hidden");
+    drawFresh();
+  } catch {}
+}
+// first visit: short "how it works"; reopen with "?" or by tapping the sync pill
+function openIntro() { showSlide(0); $("#dlgIntro").showModal(); stat("intro"); }
+$("#fresh").onclick = openIntro;
+let slide = 0;
+function showSlide(n) {
+  slide = n; const secs = [...document.querySelectorAll("#slides section")];
+  secs.forEach((x, i) => x.classList.toggle("on", i === n));
+  [...document.querySelectorAll("#dots i")].forEach((x, i) => x.classList.toggle("on", i === n));
+  $("#introOk").textContent = n === secs.length - 1 ? "Zaczynamy" : "Dalej";
+  $("#introSkip").style.visibility = n === secs.length - 1 ? "hidden" : "visible";
+}
+$("#introOk").onclick = () => { if (slide < 3) showSlide(slide + 1); else $("#dlgIntro").close(); };
+// share the site: native share sheet on phones (Messenger, WhatsApp…), otherwise copy the link
+async function shareSite() {
+  stat("share");
+  const data = { title: "Grafik zamian · Ratownicy", text: "Wszystkie zmiany z grupy Fala / Zatoka / Styrska w jednym grafiku:", url: shareUrl() };
+  try { if (navigator.share) { await navigator.share(data); return true; } } catch (e) { if (e?.name === "AbortError") return false; }
+  try { await navigator.clipboard.writeText(data.url); toast("Link skopiowany — wklej go znajomym"); } catch { prompt("Skopiuj link:", data.url); }
+  return true;
+}
+async function copyLink() {
+  stat("share"); const url = shareUrl(), b = $("#btnCopy");
+  try { await navigator.clipboard.writeText(url); }
+  catch { const t = document.createElement("textarea"); t.value = url; document.body.append(t); t.select(); try { document.execCommand("copy"); } catch {} t.remove(); }
+  b.classList.add("ok"); toast("Link do strony skopiowany — wklej go znajomym");
+  setTimeout(() => b.classList.remove("ok"), 2000);
+}
+$("#btnCopy").onclick = copyLink; $("#btnHow").onclick = openIntro;
+$("#addPaste").onclick = () => { $("#dlgAdd").close(); $("#btnPaste").click(); };
+// one-time note from the author, after the intro and the name prompt
+function maybeNote() {
+  if (ls.get("zm_note", "") || ls.get("zm_admin", "") || !ls.get("zm_name", "") || !ls.get("zm_intro", "")) return;
+  if (document.querySelector("dialog[open]")) return;
+  $("#dlgNote").showModal();
+}
+// no way out until the link has been sent (Escape is blocked too)
+$("#dlgNote").addEventListener("cancel", (e) => e.preventDefault());
+$("#noteShare").onclick = async () => { if (await shareSite()) { ls.set("zm_note", "1"); $("#dlgNote").close(); } };
+$("#introShare").onclick = shareSite; $("#footShare").onclick = shareSite;
+$("#introSkip").onclick = () => $("#dlgIntro").close();
+{ let x0 = null; const el = $("#slides");
+  el.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  el.addEventListener("touchend", (e) => { if (x0 == null) return; const d = e.changedTouches[0].clientX - x0; x0 = null;
+    if (d < -40 && slide < 3) showSlide(slide + 1); else if (d > 40 && slide > 0) showSlide(slide - 1); }); }
+$("#dlgIntro").addEventListener("close", () => { ls.set("zm_intro", "1"); if (!ls.get("zm_name", "") && !ls.get("zm_admin", "")) setTimeout(openMe, 200); });
+// who am I: typed once, then prefilled everywhere and shown in the header
+function drawMe() {
+  const n = ls.get("zm_name", ""), ini = n.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+  $("#meTxt").textContent = n ? n.split(" ")[0] : "Wpisz się"; $("#meAv").textContent = ini || "?";
+  $("#btnMe").classList.toggle("anon", !n); $("#btnMe").title = n ? `${n} — zmień imię` : "Wpisz swoje imię";
+}
+function openMe() { if (document.querySelector("dialog[open]")) return; $("#meName").value = ls.get("zm_name", ""); $("#meErr").textContent = ""; $("#dlgMe").showModal(); $("#meName").focus(); }
+$("#btnMe").onclick = openMe;
+$("#dlgMe").addEventListener("cancel", (e) => { if (!ls.get("zm_name", "")) e.preventDefault(); });
+$("#formMe").onsubmit = (e) => {
+  e.preventDefault();
+  const n = $("#meName").value.trim().replace(/\s+/g, " ");
+  if (n.split(" ").length < 2 || n.length < 4) { $("#meErr").textContent = "Wpisz imię i nazwisko."; return; }
+  const first = !ls.get("zm_name", "");
+  ls.set("zm_name", n); drawMe(); $("#dlgMe").close(); stat("me");
+  toast(first ? `Cześć, ${n.split(" ")[0]}! 👋` : "Zapisane");
+  if (first) setTimeout(maybeNote, 1500);
+};
+drawMe();
+$("#introFb").onclick = () => stat("post");
+setTimeout(() => { if (ls.get("zm_admin", "") || document.querySelector("dialog[open]")) return; if (!ls.get("zm_intro", "")) openIntro(); else if (!ls.get("zm_name", "")) openMe(); else maybeNote(); }, 900);
+syncInfo(); setInterval(drawFresh, 60000); setInterval(syncInfo, 10 * 60000);
+async function load() {
+  try {
+    const r = await fetch(API, { cache: "no-store", headers: { "x-token": token() } });
+    if (!r.ok) throw new Error();
+    S.entries = await r.json(); S.loaded = true; S.failed = false;
+  } catch { if (!S.loaded) S.failed = true; }
+  render();
+  return S.loaded && !S.failed;
+}
+async function api(method, body) {
+  const out = await api0(method, body);
+  const nm = String(body.name || body.items?.[0]?.name || "").slice(0, 60);
+  if (method === "POST" && body.items) stat(body.items.length > 1 || body.pasted ? "paste" : "add", { name: body.pasted ? "" : nm });
+  if (method === "PATCH" && (body.action === "take" || body.action === "resolve")) stat(body.action, { name: nm });
+  if (method === "PATCH" && body.action === "stale") stat("stale");
+  return out;
+}
+async function api0(method, body) {
+  let r;
+  try {
+    r = await fetch(API, { method, headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...body, token: token(), ...(ADMIN ? { admin: ADMIN } : {}) }) });
+  } catch { const e = new Error(NET_ERR); e.status = 0; throw e; }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.error || "Coś poszło nie tak. Spróbuj ponownie."); e.status = r.status; throw e; }
+  return j;
+}
+function addedMsg(res) {
+  const n = res.ids.length, k = res.skipped || 0;
+  const a = n ? `Dodano ${n} ${plural(n, "wpis", "wpisy", "wpisów")}.` : "";
+  const b = k ? `Pominięto ${k} (już ${k === 1 ? "jest" : "są"}).` : "";
+  return [a, b].filter(Boolean).join(" ");
+}
+
+// moderation: open the site once with #admin=KEY; the key is checked by the server before admin tools appear
+let ADMIN = "";
+async function checkAdmin(key, announce) {
+  if (!key) return;
+  try {
+    const r = await fetch(API, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "whoami", admin: key }) });
+    const j = await r.json();
+    if (j.admin) { ADMIN = key; ls.set("zm_admin", key); if (announce) toast("Tryb administratora włączony na tym urządzeniu."); }
+    else { ADMIN = ""; ls.del("zm_admin"); toast("Nieprawidłowy klucz administratora"); }
+  } catch { /* offline: keep the stored key, but don't enable admin tools now */ }
+  render(); if ($("#dlgDetail").open) drawDetail();
+}
+function readAdminHash() {
+  if (!location.hash.startsWith("#admin=")) return;
+  const key = decodeURIComponent(location.hash.slice(7));
+  history.replaceState(null, "", location.pathname + location.search);
+  checkAdmin(key, true);
+}
+addEventListener("hashchange", readAdminHash);
+
+function takenTxt(e) {
+  if (e.stale) return "Ktoś zgłosił, że to już nieaktualne.";
+  if (e.fb) return e.takenBy === "ustalone na Facebooku" ? "Nieaktualne — załatwione na Facebooku." : `Zajęte na Facebooku — zgłosił(a) się: <b>${esc(e.takenBy)}</b>.`;
+  if (!e.resolved) return `Zajęte przez <b>${esc(e.takenBy)}</b>.`;
+  return e.takenBy === "ustalone poza stroną" ? "Załatwione poza stroną." : `Załatwione — wziął/wzięła: <b>${esc(e.takenBy)}</b>.`;
+}
+
+function isMatch(e) {
+  if (e.takenBy) return false;
+  return S.entries.some((o) => !o.takenBy && o.id !== e.id && o.date === e.date && o.pool === e.pool && (
+    (((e.type === "przyjme" && o.type === "oddam") || (e.type === "oddam" && o.type === "przyjme")) && (!e.shift || !o.shift || e.shift === o.shift)) ||
+    (e.type === "zamienie" && o.type === "zamienie" && e.shift && o.shift === e.toShift && o.toShift === e.shift)));
+}
+
+// ---------- roster ----------
+// type tab + pool filter + premia toggle (everything except "pokaż zajęte")
+const filtered = (premiaToo = true) => S.entries.filter((e) => (S.type === "all" || e.type === S.type)
+  && shownPools().includes(e.pool) && shiftOk(e) && (!premiaToo || !S.premia || e.premia));
+function visible() {
+  return filtered().filter((e) => S.showTaken || !e.takenBy || e.own || e.took);
+}
+function setPools(list) {
+  S.pools = list.length === POOLS.length ? [] : POOLS.filter((p) => list.includes(p));
+  ls.set("zm_pools", S.pools);
+  render();
+}
+function render() {
+  if (SYNC) drawFresh();
+  $("#typeTabs").innerHTML = [["all", "Wszystko"], ["oddam", "Oddam"], ["przyjme", "Przyjmę"], ["zamienie", "Zamienię"]]
+    .map(([v, l]) => `<button type="button" class="${S.type === v ? "on" : ""}" aria-pressed="${S.type === v}" data-v="${v}">${l}</button>`).join("");
+  const free = filtered().filter((e) => !e.takenBy).length;
+  const prem = filtered(false).filter((e) => e.premia && !e.takenBy).length;
+  $("#count").textContent = S.loaded ? `${free} ${plural(free, "wolny wpis", "wolne wpisy", "wolnych wpisów")}` : S.failed ? "" : "Wczytywanie…";
+  const pt = $("#premTgl");
+  pt.textContent = `Premia · ${prem}`; pt.classList.toggle("on", S.premia); pt.setAttribute("aria-pressed", S.premia);
+  pt.title = `${prem} ${plural(prem, "wolna zmiana", "wolne zmiany", "wolnych zmian")} z premią`;
+  $("#poolChips").innerHTML = `<span>Basen</span>` + [["", "Wszystkie"], ...POOLS.map((p) => [p, POOL_SHORT[p]])].map(([v, l]) => {
+    const on = v ? S.pools.includes(v) : !S.pools.length;
+    return `<button type="button" class="chip${v ? " p-" + v : ""}${on ? " on" : ""}" aria-pressed="${on}" data-p="${v}">${l}</button>`;
+  }).join("");
+  $("#shiftChips").innerHTML = `<span>Zmiana</span>` + SHIFT_F.map(([v, l]) =>
+    `<button type="button" class="chip${S.shift === v ? " on" : ""}" aria-pressed="${S.shift === v}" data-s="${v}">${l}</button>`).join("");
+  const act = [S.pools.length && S.pools.map((p) => POOL_SHORT[p]).join(" + "), S.shift && SHIFT_F.find((x) => x[0] === S.shift)[1], S.type !== "all" && TYPE_LABEL[S.type], S.premia && "tylko z premią"].filter(Boolean);
+  $("#filt").classList.toggle("hidden", !act.length);
+  $("#filt").innerHTML = act.length ? `<div class="filt"><span>Filtr: <b>${act.join(", ")}</b></span><button type="button" class="linkbtn" id="clearFilt">wyczyść</button></div>` : "";
+  const cols = shownPools();
+  document.documentElement.style.setProperty("--n", cols.length);
+  $("#head").innerHTML = `<div></div>` + cols.map((p) => `<div class="ph ph-${p}">${POOL_SHORT[p]}</div>`).join("");
+  if (S.failed) {
+    $("#roster").innerHTML = `<div class="fail">Nie udało się wczytać grafiku. ${NET_ERR}<br><button class="btn line" id="retry">Spróbuj ponownie</button></div>`;
+    return;
+  }
+  const list = visible();
+  const by = {};
+  for (const e of list) ((by[e.date] ||= {})[e.pool] ||= []).push(e);
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const last = list.reduce((m, e) => e.date > m ? e.date : m, "");
+  let html = "", month = -1;
+  for (let i = 0; i < S.days; i++) {
+    const d = addDays(today, i);
+    if (d.getMonth() !== month) { month = d.getMonth(); html += `<div class="month">${MONTHS[month]}</div>`; }
+    const k = iso(d), empty = !cols.some((p) => by[k]?.[p]?.length);
+    const cls = ["row", (d.getDay() % 6 === 0) && "we", i === 0 && "today", empty && "empty"].filter(Boolean).join(" ");
+    html += `<div class="${cls}"><div class="date"><b>${d.getDate()}</b><span>${i === 0 ? "dziś" : DAYS[d.getDay()]}</span></div>`;
+    for (const p of cols) {
+      // premia first, then by start hour
+      const es = (by[k]?.[p] || []).sort((a, b) => (!!b.premia - !!a.premia) || startHour(a.shift) - startHour(b.shift));
+      html += `<div class="cell">${es.map((e) => `
+        <button class="e${e.takenBy ? " taken" : ""}${isMatch(e) ? " match" : ""}${e.premia ? " prem" : ""}" style="--c:var(--${e.type})" data-id="${e.id}">
+          <span class="k">${TYPE_LABEL[e.type]}</span> <span class="s">${esc(e.shift || "")}${e.type === "zamienie" && e.toShift ? "→" + esc(e.toShift) : ""}</span>
+          <span class="n">${e.stale ? "nieaktualne" : e.resolved ? "załatwione" : e.takenBy ? "zajęte · " + esc(e.takenBy) : esc(e.name)}</span>${badges(e)}
+        </button>`).join("")}</div>`;
+    }
+    html += `</div>`;
+  }
+  const farther = last && last > iso(addDays(today, S.days - 1));
+  html += `<button class="more" id="more">${farther ? "Pokaż dalsze dni — są tam wpisy" : "Pokaż dalsze dni"}</button>`;
+  $("#roster").innerHTML = html;
+}
+
+$("#typeTabs").onclick = (ev) => { const b = ev.target.closest("button"); if (b) { S.type = b.dataset.v; render(); } };
+$("#premTgl").onclick = () => { S.premia = !S.premia; render(); };
+$("#poolChips").onclick = (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const p = b.dataset.p;
+  usedFilter();
+  if (!p) return setPools([]);
+  setPools(S.pools.includes(p) ? S.pools.filter((x) => x !== p) : [...S.pools, p]);
+};
+$("#shiftChips").onclick = (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  S.shift = b.dataset.s; ls.set("zm_shift", S.shift); render(); usedFilter();
+};
+$("#filt").onclick = (ev) => { if (ev.target.closest("#clearFilt")) { S.type = "all"; S.premia = false; S.shift = ""; ls.set("zm_shift", ""); setPools([]); } };
+$("#showTaken").onchange = (ev) => { S.showTaken = ev.target.checked; render(); };
+$("#roster").onclick = (ev) => {
+  if (ev.target.closest("#more")) { S.days += 28; render(); return; }
+  const rb = ev.target.closest("#retry");
+  if (rb) { busy(rb, async () => { if (!(await load())) toast(NET_ERR); }); return; }
+  const b = ev.target.closest(".e"); if (b) openDetail(b.dataset.id);
+};
+document.addEventListener("click", (ev) => { if (ev.target.matches("[data-close]")) ev.target.closest("dialog").close(); });
+// tapping outside closes only the read-only detail sheet, never a form with typed text
+$("#dlgDetail").addEventListener("click", (ev) => { if (ev.target === ev.currentTarget) ev.currentTarget.close(); });
+
+// ---------- detail ----------
+// my Facebook post imported by the sync: same name as typed on the site (case / Polish letters ignored)
+const nn = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/gi, "l").toLowerCase().replace(/\s+/g, " ").trim();
+const isMine = (e) => { const n = nn(ls.get("zm_name", "")); return n.includes(" ") && n === nn(e.name); };
+let cur = null, mode = "";   // mode: "" | "take" | "resolve"
+function openDetail(id) { stat("detail"); TR.det++; cur = id; mode = ""; drawDetail(); $("#dlgDetail").showModal(); }
+function drawDetail() {
+  const e = S.entries.find((x) => x.id === cur); if (!e) { $("#dlgDetail").close(); return; }
+  const canDel = e.own || !!ADMIN || (e.imp && isMine(e));
+  let act = "";
+  if (e.takenBy) {
+    act = `<div class="status">${takenTxt(e)}${e.stale ? ` <button class="linkbtn" id="dUnstale">To jednak aktualne</button>` : e.own || e.took || ADMIN ? ` <button class="linkbtn" id="dUntake">Cofnij</button>` : ""}</div>`;
+  } else if (mode === "take") {
+    act = `<label class="f"><span>Twoje imię i nazwisko</span><input id="dName" maxlength="60" autocomplete="name" value="${esc(ls.get("zm_name", ""))}"></label>
+      <div class="hint">Wpis zostanie oznaczony jako zajęty. Daj też znać autorowi wpisu (${esc(e.name)}) — na Messengerze (przycisk wyżej) albo komentarzem na grupie${e.contact ? " albo przez kontakt powyżej" : ""}.</div>
+      <div class="err" id="dErr"></div>`;
+  } else if (mode === "resolve") {
+    act = `<label class="f"><span>Kto wziął? (opcjonalnie)</span><input id="dWho" maxlength="60" placeholder="ustalone poza stroną"></label>
+      <div class="hint">Wpis zostanie oznaczony jako zajęty. Możesz to potem cofnąć.</div>
+      <div class="err" id="dErr"></div>`;
+  }
+  let main = "";
+  if (!e.takenBy && !e.own) main = `<button class="btn" id="dTake">${mode === "take" ? "Potwierdź" : ACTION[e.type]}</button>`;
+  else if (!e.takenBy && e.own && mode === "resolve") main = `<button class="btn" id="dResolve">Potwierdź</button>`;
+  else if (!e.takenBy && e.own) act = `<div class="f"><button class="btn line wide" id="dResolve">Załatwione — ktoś już wziął</button>
+      <div class="hint">Ustaliliście to na grupie albo prywatnie? Oznacz wpis jako zajęty.</div></div>`;
+  $("#detailBody").innerHTML = `
+    <span class="tag" style="--c:var(--${e.type})">${TYPE_LABEL[e.type]}</span>${e.pilne ? ` <i class="bdg pl">pilne</i>` : ""}${e.premia ? ` <b class="bdg pm">${esc(premiaLabel(e))}</b>` : ""}
+    <h3 style="margin-top:6px">${POOL_LABEL[e.pool]}, ${fmtDate(e.date)}</h3>
+    <dl class="detail">
+      <dt>Zmiana</dt><dd>${esc(shiftTxt(e.shift) || "nie podano")}${e.type === "zamienie" && e.toShift ? ` → ${esc(shiftTxt(e.toShift))}` : ""}</dd>
+      ${e.premia ? `<dt>Premia</dt><dd>${e.premiaText ? esc(e.premiaText) : "tak (kwota nie podana)"}</dd>` : ""}
+      ${e.kierownik ? `<dt>Kierownik</dt><dd>${esc(KIER_LABEL[e.kierownik] || "")}</dd>` : ""}
+      ${e.pilne ? `<dt>Pilne</dt><dd>tak</dd>` : ""}
+      <dt>Kto</dt><dd>${esc(e.name)}${e.own ? " (Twój wpis)" : ""}</dd>
+      ${e.contact ? `<dt>Kontakt</dt><dd>${esc(e.contact)}</dd>` : ""}
+      ${e.note ? `<dt>Uwagi</dt><dd>${esc(e.note)}</dd>` : ""}
+    </dl>
+    ${e.srcText ? `<div class="fbpost"><div class="fbtxt">${esc(e.srcText)}</div></div>` : ""}
+    ${!e.own ? `<div class="contact">
+      ${e.fbId ? `<a class="ms" id="dMsg" href="https://m.me/${esc(e.fbId)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.15.26.35.27.57l.05 1.78c.02.57.6.94 1.12.71l1.98-.87c.17-.08.36-.09.53-.04.91.25 1.88.38 2.91.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm6 7.46-2.93 4.66c-.47.74-1.47.93-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63l2.93-4.66c.47-.74 1.47-.93 2.17-.4l2.34 1.75c.21.16.51.16.72 0l3.16-2.4c.42-.32.97.18.69.63z"/></svg>Napisz na Messengerze</a>` : `<a class="ms" id="dMsg" href="https://www.facebook.com/search/people/?q=${encodeURIComponent(e.name)}" target="_blank" rel="noopener">Znajdź na Facebooku</a>`}
+      ${e.srcUrl ? `<a class="fb" id="dPost" href="${esc(e.srcUrl)}" target="_blank" rel="noopener">Post na grupie ↗</a>` : ""}
+    </div>` : e.srcUrl ? `<div class="contact"><a class="fb" href="${esc(e.srcUrl)}" target="_blank" rel="noopener">Post na grupie ↗</a></div>` : ""}
+    ${isMatch(e) ? `<div class="hint" style="margin-top:10px">Tego dnia na tym basenie jest pasujący wpis.</div>` : ""}
+    ${act}
+    <div class="foot">
+      ${canDel ? `<button class="linkbtn red" id="dDel" style="margin-right:auto">Usuń wpis</button>` : ""}
+      <button class="btn line" data-close autofocus>Zamknij</button>
+      ${main}
+    </div>
+    ${!e.takenBy && mode !== "take" ? `<div class="dlinks"><button class="linkbtn" id="dShare">Wyślij komuś ten wpis</button>${!e.own ? `<button class="linkbtn" id="dStale">Już nieaktualne? Zgłoś</button>` : ""}</div>` : ""}
+    ${ADMIN ? `<div class="adm"><button class="linkbtn red" id="dDelAll">Usuń wszystkie wpisy tego autora</button></div>` : ""}`;
+  if (mode === "take") $("#dName")?.focus();
+  if (mode === "resolve") $("#dWho")?.focus();
+}
+async function afterConflict(e) {
+  if (e.status === 409 || e.status === 404) { await load(); mode = ""; drawDetail(); toast(e.message); return true; }
+  return false;
+}
+$("#detailBody").onclick = async (ev) => {
+  const btn = ev.target.closest("button"); if (!btn || btn.hasAttribute("data-close")) return;
+  const id = btn.id;
+  if (id === "dShare") { const e = S.entries.find((x) => x.id === cur); if (e) shareEntry(e.id, postText(e)); return; }
+  if (id === "dTake") {
+    if (mode !== "take") { mode = "take"; drawDetail(); return; }
+    const name = $("#dName").value.trim();
+    if (!name) { $("#dErr").textContent = "Wpisz imię i nazwisko."; return; }
+    await busy(btn, async () => {
+      try {
+        await api("PATCH", { id: cur, action: "take", name });
+        ls.set("zm_name", name); drawMe();
+        await load(); mode = ""; drawDetail(); toast("Zapisane. Daj znać autorowi na grupie.");
+      } catch (e) { if (!(await afterConflict(e))) $("#dErr").textContent = e.message; }
+    });
+  } else if (id === "dResolve") {
+    if (mode !== "resolve") { mode = "resolve"; drawDetail(); return; }
+    const name = $("#dWho").value.trim() || "ustalone poza stroną";
+    await busy(btn, async () => {
+      try { await api("PATCH", { id: cur, action: "resolve", name }); await load(); mode = ""; drawDetail(); toast("Oznaczone jako załatwione."); }
+      catch (e) { if (!(await afterConflict(e))) $("#dErr").textContent = e.message; }
+    });
+  } else if (id === "dStale") {
+    if (!confirm("Zgłosić, że ten wpis jest już nieaktualny? Zniknie z grafiku (każdy może to cofnąć).")) return;
+    await busy(btn, async () => {
+      try { await api("PATCH", { id: cur, action: "stale" }); await load(); drawDetail(); toast("Dzięki! Wpis oznaczony jako nieaktualny."); }
+      catch (e) { if (!(await afterConflict(e))) toast(e.message); }
+    });
+  } else if (id === "dUnstale") {
+    await busy(btn, async () => {
+      try { await api("PATCH", { id: cur, action: "unstale" }); await load(); drawDetail(); toast("Wpis znowu jest wolny."); }
+      catch (e) { toast(e.message); }
+    });
+  } else if (id === "dUntake") {
+    await busy(btn, async () => {
+      try { await api("PATCH", { id: cur, action: "untake" }); await load(); drawDetail(); toast("Wpis znowu jest wolny."); }
+      catch (e) { toast(e.message); }
+    });
+  } else if (id === "dDel") {
+    if (!confirm("Usunąć ten wpis?")) return;
+    await busy(btn, async () => {
+      try { await api("DELETE", { id: cur, name: ls.get("zm_name", "") }); $("#dlgDetail").close(); await load(); toast("Usunięto."); }
+      catch (e) { toast(e.message); }
+    });
+  } else if (id === "dDelAll") {
+    const e = S.entries.find((x) => x.id === cur);
+    await busy(btn, async () => {
+      try {
+        const { count, ingest } = await api("DELETE", { id: cur, countAll: true });
+        if (!confirm(`Usunąć ${count} ${plural(count, "wpis", "wpisy", "wpisów")} autora „${e?.name || ""}”${ingest ? " (zaimportowane z grupy)" : " (dodane z tego samego urządzenia)"}?`)) return;
+        const r = await api("DELETE", { id: cur, all: true }); $("#dlgDetail").close(); await load();
+        toast(`Usunięto ${r.removed} ${plural(r.removed, "wpis", "wpisy", "wpisów")}.`);
+      } catch (e) { toast(e.message); }
+    });
+  }
+};
+$("#detailBody").addEventListener("click", (ev) => { const a = ev.target.closest("a#dMsg, a#dPost"); if (a) stat(a.id === "dMsg" ? "msg" : "post"); });
+$("#detailBody").addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter" && ev.target.matches("#dName, #dWho")) { ev.preventDefault(); $(ev.target.id === "dName" ? "#dTake" : "#dResolve")?.click(); }
+});
+
+// ---------- add ----------
+const F = { type: "oddam", pool: "fala", shift: "rano", toShift: "popo", kier: "" };
+const SEG = {
+  type: [["oddam", "Oddam"], ["przyjme", "Przyjmę"], ["zamienie", "Zamienię"]],
+  pool: [["fala", "Fala"], ["zatoka", "Zatoka"], ["styrska", "Styrska"]],
+  shift: [["rano", "Rano<small>6–14</small>"], ["popo", "Popo<small>14–22</small>"], ["inne", "Inne<small>godziny</small>"]],
+};
+SEG.toShift = SEG.shift;
+SEG.kier = [["", "nie"], ["tak", "tak"], ["lub-bez", "tak lub bez"], ["tylko-funkcja", "tylko funkcja"]];
+$("#fPremia").onchange = () => { $("#premiaWrap").classList.toggle("hidden", !$("#fPremia").checked); if ($("#fPremia").checked) $("#fPremiaTxt").focus(); };
+function drawSeg() {
+  document.querySelectorAll(".seg[data-k]").forEach((el) => {
+    const k = el.dataset.k;
+    el.innerHTML = SEG[k].map(([v, l]) => `<button type="button" class="${F[k] === v ? "on" : ""}" aria-pressed="${F[k] === v}" data-v="${v}">${l}</button>`).join("");
+  });
+  $("#toWrap").classList.toggle("hidden", F.type !== "zamienie");
+  $("#fShiftX").classList.toggle("hidden", F.shift !== "inne");
+  $("#fToX").classList.toggle("hidden", F.toShift !== "inne");
+}
+$("#formAdd").addEventListener("click", (ev) => {
+  const b = ev.target.closest(".seg button"); if (!b) return;
+  F[b.closest(".seg").dataset.k] = b.dataset.v; drawSeg();
+});
+$("#btnAdd").onclick = () => {
+  $("#addForm").classList.remove("hidden"); $("#addDone").classList.add("hidden"); $("#addErr").textContent = "";
+  const now = new Date(), fd = $("#fDate");
+  fd.min = iso(now); fd.max = iso(addDays(now, MAX_DAYS));
+  if (!fd.value || fd.value < fd.min || fd.value > fd.max) fd.value = iso(addDays(now, 1)); // default: tomorrow
+  $("#fName").value = ls.get("zm_name", "");
+  drawSeg(); $("#dlgAdd").showModal();
+};
+$("#formAdd").onsubmit = (ev) => {
+  ev.preventDefault();
+  if (!$("#addDone").classList.contains("hidden")) return;
+  const shift = F.shift === "inne" ? $("#fShiftX").value.trim() : F.shift;
+  const toShift = F.type === "zamienie" ? (F.toShift === "inne" ? $("#fToX").value.trim() : F.toShift) : "";
+  const fd = $("#fDate");
+  const item = { type: F.type, pool: F.pool, date: fd.value, shift, toShift,
+    name: $("#fName").value.trim(), contact: $("#fContact").value.trim(), note: $("#fNote").value.trim(),
+    ...($("#fPremia").checked ? { premia: true, premiaText: $("#fPremiaTxt").value.trim() } : {}),
+    ...($("#fPilne").checked ? { pilne: true } : {}), ...(F.kier ? { kierownik: F.kier } : {}) };
+  const miss = !item.date ? "Wybierz dzień." : item.date < fd.min ? "Ten dzień już minął." : item.date > fd.max ? `Można dodawać najwyżej ${MAX_DAYS} dni naprzód.`
+    : !shift ? "Wpisz godziny zmiany." : (item.type === "zamienie" && !toShift) ? "Wpisz, na jaką zmianę chcesz się zamienić." : !item.name ? "Wpisz imię i nazwisko." : "";
+  if (miss) { $("#addErr").textContent = miss; return; }
+  $("#addErr").textContent = "";
+  busy($("#addOk"), async () => {
+    try {
+      const res = await api("POST", { items: [item] });
+      if (!ls.get("zm_name", "")) { ls.set("zm_name", item.name); drawMe(); }
+      await load();
+      if (!res.ids.length) { $("#dlgAdd").close(); toast(addedMsg(res)); return; }
+      lastShare = { id: res.ids[0], text: postText(item) + (item.note ? `\n${item.note}` : "") };
+      $("#postOut").textContent = lastShare.text + "\n" + entryUrl(lastShare.id);
+      $("#copyTxt").textContent = "Kopiuj tekst";
+      $("#addForm").classList.add("hidden"); $("#addDone").classList.remove("hidden");
+      $("#fContact").value = ""; $("#fNote").value = ""; $("#fShiftX").value = ""; $("#fToX").value = "";
+      $("#fPremia").checked = false; $("#fPremiaTxt").value = ""; $("#premiaWrap").classList.add("hidden"); $("#fPilne").checked = false; F.kier = "";
+    } catch (e) { $("#addErr").textContent = e.message; }
+  });
+};
+$("#openGroup").href = GROUP_URL;
+// share one entry: link opens the roster with that entry's details
+let lastShare = null;
+const entryUrl = (id) => shareUrl(`#e=${id}`);
+async function shareEntry(id, text) {
+  stat("share", { what: "entry" });
+  const url = entryUrl(id);
+  try { if (navigator.share) { await navigator.share({ text: text + "\n", url }); return; } } catch (e) { if (e?.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(text + "\n" + url); toast("Skopiowane — wklej znajomym"); } catch { prompt("Skopiuj:", text + "\n" + url); }
+}
+$("#shareEntry").onclick = () => { if (lastShare) shareEntry(lastShare.id, lastShare.text); };
+$("#copyTxt").onclick = async () => {
+  const el = $("#postOut"), txt = el.textContent;
+  let ok = false;
+  try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(txt); ok = true; } } catch {}
+  if (!ok) { // fallback while the dialog is still open: select the text and copy
+    const r = document.createRange(); r.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(r);
+    try { ok = document.execCommand("copy"); } catch {}
+  }
+  $("#copyTxt").textContent = ok ? "Skopiowano" : "Kopiuj tekst";
+  toast(ok ? "Skopiowano — wklej jako post na grupie." : "Nie udało się skopiować. Tekst jest zaznaczony — skopiuj go ręcznie.");
+};
+
+// ---------- paste ----------
+let P = [];
+function drawPreview() {
+  const txt = $("#pText").value, today = warsawToday();
+  P = parsePost(txt).map((p) => {
+    const d = daysFrom(p.date, today);
+    return { ...p, bad: d < 0 ? "minęło" : d > MAX_DAYS ? "za daleko" : "" };
+  });
+  $("#pv").innerHTML = P.map((p, i) => `
+    <label class="pr${p.bad ? " off" : ""}"><input type="checkbox" data-i="${i}" ${p.bad ? "disabled" : "checked"}><span>${prLabel(p)}</span>
+      <select data-p="${i}" aria-label="Basen" ${p.bad ? "disabled" : ""}>${POOLS.map((v) => `<option value="${v}" ${p.pool === v ? "selected" : ""}>${POOL_SHORT[v]}</option>`).join("")}</select></label>`).join("");
+  $("#pvNone").classList.toggle("hidden", !(txt.trim() && !P.length));
+  countPaste();
+}
+function prLabel(p) {
+  return esc(postText(p)).replace(/(\d)-(\d)/g, "$1&#8209;$2") + (p.bad ? ` <em>(${p.bad})</em>` : "")
+    + (!p.bad && p.rel ? ` <em>(sprawdź datę: „${esc(p.relWord)}” = ${+p.date.slice(8)}.${p.date.slice(5, 7)})</em>` : "")
+    + (!p.bad && p.dayOnly ? ` <em>(sprawdź datę: podano tylko dzień)</em>` : "")
+    + (!p.bad && p.poolAlt ? ` <em>(${p.poolAlt.map((x) => POOL_SHORT[x]).join(" albo ")} — wybierz basen)</em>` : !p.bad && p.poolGuess ? ` <em>(nie podano basenu)</em>` : "")
+    + (p.note ? ` <em>· ${esc(p.note)}</em>` : "");
+}
+function countPaste() {
+  const n = $("#pv").querySelectorAll("input:checked:not(:disabled)").length;
+  if (!$("#pasteOk").dataset.busy) $("#pasteOk").disabled = !n;
+  $("#pasteOk").textContent = n ? `Dodaj ${n}` : "Dodaj";
+}
+$("#pText").oninput = drawPreview;
+$("#pv").onchange = (ev) => {
+  const s = ev.target.closest("select[data-p]");
+  if (s) { const p = P[+s.dataset.p]; p.pool = s.value; p.poolGuess = false; delete p.poolAlt; s.previousElementSibling.innerHTML = prLabel(p); }
+  countPaste();
+};
+$("#btnPaste").onclick = () => { $("#pText").value = ""; $("#pName").value = ""; $("#pasteErr").textContent = ""; drawPreview(); $("#dlgPaste").showModal(); };
+$("#formPaste").onsubmit = (ev) => {
+  ev.preventDefault();
+  const name = $("#pName").value.trim();
+  if (!name) { $("#pasteErr").textContent = "Wpisz, kto napisał post."; return; }
+  const items = [...$("#pv").querySelectorAll("input:checked:not(:disabled)")]
+    .map((c) => {
+      const { source, bad, poolGuess, poolAlt, rel, relWord, dayOnly, note, ...p } = P[+c.dataset.i];
+      return { ...p, name, note: [note, "z grupy"].filter(Boolean).join(" · ") };
+    });
+  if (!items.length) return;
+  $("#pasteErr").textContent = "";
+  busy($("#pasteOk"), async () => {
+    try { const res = await api("POST", { items, pasted: true }); $("#dlgPaste").close(); await load(); toast(addedMsg(res)); }
+    catch (e) { $("#pasteErr").textContent = e.message; }
+  }).then(countPaste);
+};
+
+
+// anonymous usage counts for the owner's statistics page (not sent from the admin's device)
+let filterCounted = false;
+function usedFilter() { if (!filterCounted) { filterCounted = true; stat("filter"); } }
+const SID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+function stat(ev, extra = {}) {
+  if (ls.get("zm_admin", "") || ls.get("zm_me", "")) return;
+  try { fetch("/api/stats", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: token(), ev, myref: MYREF, ...(ls.get("zm_name", "") ? { name: ls.get("zm_name", "") } : {}), ...extra }), keepalive: true }).catch(() => {}); } catch {}
+}
+// ---------- alerts (web push) ----------
+const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const STANDALONE = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const PUSH_OK = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const A = { types: [], pools: [], shift: "", dmode: "any", days: [], from: "", to: "", premia: false };
+const SHIFT_LBL = { rano: "rano", popo: "popo", part: "niepełna" };
+const fmtD = (iso) => { const d = new Date(iso + "T12:00:00"); return `${DAYS[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}`; };
+function alertTxt(f) {
+  const parts = [f.types.length ? f.types.map((t) => TYPE_LABEL[t]).join("/") : "wszystkie wpisy", f.pools.length ? f.pools.map((p) => POOL_SHORT[p]).join("/") : "każdy basen"];
+  if (f.shift) parts.push(SHIFT_LBL[f.shift]);
+  if (f.dates.length) parts.push(f.dates.map(fmtD).join(", "));
+  else if (f.from || f.to) parts.push(`${f.from ? "od " + fmtD(f.from) : ""} ${f.to ? "do " + fmtD(f.to) : ""}`.trim());
+  else parts.push("każdy dzień");
+  if (f.premia) parts.push("z premią");
+  return parts.join(" · ");
+}
+let swReg = null;
+async function getSub(create) {
+  swReg = swReg || await navigator.serviceWorker.register("/sw.js");
+  await navigator.serviceWorker.ready;
+  let sub = await swReg.pushManager.getSubscription();
+  if (!sub && create) {
+    if (Notification.permission !== "granted" && (await Notification.requestPermission()) !== "granted")
+      throw new Error("Bez zgody na powiadomienia alert nie zadziała. Zezwól w ustawieniach przeglądarki.");
+    const { publicKey } = await (await fetch("/api/push")).json();
+    const raw = Uint8Array.from(atob(publicKey.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - publicKey.length % 4) % 4)), (c) => c.charCodeAt(0));
+    sub = await swReg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: raw });
+  }
+  return sub;
+}
+async function pushCall(body) {
+  const r = await fetch("/api/push", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, token: token() }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || "Coś poszło nie tak.");
+  return j;
+}
+async function drawMine() {
+  const box = $("#pushMine");
+  if (!PUSH_OK) { box.innerHTML = ""; return; }
+  try {
+    const sub = await getSub(false);
+    if (!sub) { box.innerHTML = ""; return; }
+    const { alerts } = await pushCall({ action: "list", endpoint: sub.endpoint });
+    box.innerHTML = alerts.length ? `<div class="f"><span>Twoje alerty</span><ul class="alerts">${alerts.map((a) =>
+      `<li><span>${esc(alertTxt(a.filter))}</span><button type="button" class="linkbtn red" data-del="${a.id}">Usuń</button></li>`).join("")}</ul></div>` : "";
+  } catch { box.innerHTML = ""; }
+}
+function drawAlertForm() {
+  const seg = (el, items, on) => { $(el).innerHTML = items.map(([v, l]) => `<button type="button" data-v="${v}" class="${on(v) ? "on" : ""}" aria-pressed="${on(v)}">${l}</button>`).join(""); };
+  seg("#aTypes", [["", "Wszystkie"], ["oddam", "Oddam"], ["przyjme", "Przyjmę"], ["zamienie", "Zamienię"]], (v) => v ? A.types.includes(v) : !A.types.length);
+  seg("#aPools", [["", "Każdy"], ...POOLS.map((p) => [p, POOL_SHORT[p]])], (v) => v ? A.pools.includes(v) : !A.pools.length);
+  seg("#aShift", [["", "Każda"], ["rano", "Rano"], ["popo", "Popo"], ["part", "Niepełna"]], (v) => A.shift === v);
+  seg("#aDmode", [["any", "Każdy"], ["days", "Wybrane dni"], ["range", "Od – do"]], (v) => A.dmode === v);
+  $("#aDays").classList.toggle("hidden", A.dmode !== "days");
+  $("#aRange").classList.toggle("hidden", A.dmode !== "range");
+  $("#aDayList").innerHTML = A.days.map((d) => `<button type="button" data-day="${d}" title="Usuń">${fmtD(d)} ✕</button>`).join("");
+  $("#aPremia").checked = A.premia;
+}
+const toggleIn = (arr, v) => (v ? (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]) : []);
+$("#aTypes").onclick = (ev) => { const b = ev.target.closest("button"); if (b) { A.types = toggleIn(A.types, b.dataset.v); drawAlertForm(); } };
+$("#aPools").onclick = (ev) => { const b = ev.target.closest("button"); if (b) { A.pools = toggleIn(A.pools, b.dataset.v); drawAlertForm(); } };
+$("#aShift").onclick = (ev) => { const b = ev.target.closest("button"); if (b) { A.shift = b.dataset.v; drawAlertForm(); } };
+$("#aDmode").onclick = (ev) => { const b = ev.target.closest("button"); if (b) { A.dmode = b.dataset.v; drawAlertForm(); } };
+$("#aPremia").onchange = (ev) => { A.premia = ev.target.checked; };
+$("#aDayAdd").onclick = () => { const v = $("#aDay").value; if (v && !A.days.includes(v)) { A.days = [...A.days, v].sort(); drawAlertForm(); } };
+$("#aDayList").onclick = (ev) => { const b = ev.target.closest("[data-day]"); if (b) { A.days = A.days.filter((d) => d !== b.dataset.day); drawAlertForm(); } };
+$("#pushMine").onclick = async (ev) => {
+  const b = ev.target.closest("[data-del]"); if (!b) return;
+  await busy(b, async () => { try { await pushCall({ action: "delete", id: b.dataset.del }); await drawMine(); toast("Alert usunięty."); } catch (e) { toast(e.message); } });
+};
+$("#btnPush").onclick = () => {
+  // start from what the roster is filtered to right now
+  Object.assign(A, { types: S.type === "all" ? [] : [S.type], pools: [...S.pools], shift: S.shift || "", premia: S.premia, dmode: "any", days: [], from: "", to: "" });
+  const t = iso(new Date()); $("#aDay").min = t; $("#aFrom").min = t; $("#aTo").min = t; $("#aDay").value = ""; $("#aFrom").value = ""; $("#aTo").value = "";
+  $("#pushErr").textContent = "";
+  const un = $("#pushUnsup");
+  let msg = "";
+  if (!PUSH_OK && IOS && !STANDALONE) msg = "Na iPhonie: otwórz tę stronę w Safari → przycisk Udostępnij → „Do ekranu początkowego”. Potem uruchom ją z ikonki na ekranie i ustaw alert tutaj.";
+  else if (!PUSH_OK) msg = "Ta przeglądarka nie obsługuje powiadomień. Otwórz stronę w Chrome lub Safari.";
+  un.textContent = msg; un.classList.toggle("hidden", !msg);
+  $("#pushForm").classList.toggle("hidden", !PUSH_OK); $("#pushOk").classList.toggle("hidden", !PUSH_OK); $("#pushTest").classList.toggle("hidden", !PUSH_OK);
+  drawAlertForm(); drawMine();
+  $("#dlgPush").showModal();
+};
+$("#formPush").onsubmit = (ev) => {
+  ev.preventDefault();
+  $("#pushErr").textContent = "";
+  const filter = { types: A.types, pools: A.pools, shift: A.shift, premia: A.premia,
+    dates: A.dmode === "days" ? A.days : [], from: A.dmode === "range" ? $("#aFrom").value : "", to: A.dmode === "range" ? $("#aTo").value : "" };
+  if (A.dmode === "days" && !A.days.length) { $("#pushErr").textContent = "Wybierz dzień i kliknij „Dodaj dzień”."; return; }
+  if (A.dmode === "range" && !filter.from && !filter.to) { $("#pushErr").textContent = "Podaj datę od albo do."; return; }
+  if (filter.from && filter.to && filter.from > filter.to) { $("#pushErr").textContent = "Data „od” jest po dacie „do”."; return; }
+  busy($("#pushOk"), async () => {
+    try {
+      const sub = await getSub(true);
+      const r = await pushCall({ action: "add", sub: sub.toJSON(), filter });
+      await drawMine();
+      toast(`Alert zapisany: ${alertTxt(r.filter)}`); stat("alert");
+    } catch (e) { $("#pushErr").textContent = e.message || "Nie udało się włączyć powiadomień."; }
+  });
+};
+$("#pushTest").onclick = (ev) => busy(ev.target, async () => {
+  $("#pushErr").textContent = "";
+  try { const sub = await getSub(true); await pushCall({ action: "test", sub: sub.toJSON(), endpoint: sub.endpoint }); toast("Wysłano — powiadomienie powinno pojawić się za chwilę."); }
+  catch (e) { $("#pushErr").textContent = e.message; }
+});
+if (PUSH_OK) navigator.serviceWorker.register("/sw.js").then((r) => { swReg = r; }).catch(() => {});
+
+// opened from a notification: show that entry
+function openFromHash() {
+  const m = /e=([a-z0-9]+)/.exec(location.hash);
+  if (!m || !S.loaded) return;
+  if (S.entries.some((e) => e.id === m[1])) { history.replaceState(null, "", location.pathname); openDetail(m[1]); }
+}
+addEventListener("hashchange", openFromHash);
+
+render(); load().then(openFromHash);
+// ---------- visit tracking: real person check + active time + interactions ----------
+if (location.hash === "#ja") { ls.set("zm_me", 1); history.replaceState(null, "", location.pathname); toast("To urządzenie nie będzie liczone w statystykach."); }
+const VISIT = { m: matchMedia("(pointer: coarse)").matches || /Mobi|Android|iPhone/i.test(navigator.userAgent), app: STANDALONE,
+  ref: (() => { try { return document.referrer ? new URL(document.referrer).hostname : ""; } catch { return ""; } })() };
+stat("view", VISIT);
+// sticky "send to friends" bar: stays until someone really opens the site from this person's link
+async function refCheck() {
+  if (ls.get("zm_ref_ok", "") || ls.get("zm_admin", "") || ls.get("zm_me", "")) { $("#refBar").classList.add("hidden"); document.body.classList.remove("hasbar"); return; }
+  $("#refBar").classList.remove("hidden"); document.body.classList.add("hasbar");
+  document.documentElement.style.setProperty("--barh", $("#refBar").offsetHeight + "px");
+  try {
+    const r = await (await fetch("/api/stats?ref=" + MYREF, { cache: "no-store" })).json();
+    if (r.n > 0) { ls.set("zm_ref_ok", "1"); $("#refBar").classList.add("hidden"); document.body.classList.remove("hasbar"); toast(r.n === 1 ? "Ktoś wszedł z Twojego linku — dzięki! 🙌" : `${r.n} osoby weszły z Twojego linku — dzięki! 🙌`); }
+  } catch {}
+}
+$("#refBtn").onclick = async () => {
+  await shareSite();
+  $("#refTxt").textContent = "Dzięki! Pasek zniknie, gdy ktoś wejdzie z Twojego linku.";
+};
+refCheck(); setInterval(refCheck, 3 * 60000);
+addEventListener("resize", () => { if (!$("#refBar").classList.contains("hidden")) document.documentElement.style.setProperty("--barh", $("#refBar").offsetHeight + "px"); });
+const TR = { human: false, sec: 0, taps: 0, scr: 0, det: 0, last: 0, sent: "" };
+function becameHuman() {
+  if (TR.human) return; TR.human = true; stat("human", { ...VISIT, sid: SID });
+  if (FROM && !ls.get("zm_via", "")) { ls.set("zm_via", FROM); stat("ref", { from: FROM }); }
+}
+function touched(kind) {
+  TR.last = Date.now();
+  if (kind === "tap") TR.taps++; else if (kind === "scr") TR.scr++;
+  becameHuman();
+}
+addEventListener("pointerdown", () => touched("tap"), { passive: true, capture: true });
+addEventListener("keydown", () => touched("tap"), { capture: true });
+let scrT = 0; addEventListener("scroll", () => { if (Date.now() - scrT > 800) { scrT = Date.now(); touched("scr"); } }, { passive: true, capture: true });
+// active time = page visible and the person did something in the last 60 s
+setInterval(() => { if (!document.hidden && TR.human && Date.now() - TR.last < 60000) TR.sec++; }, 1000);
+function sendTime() {
+  if (!TR.human) return;
+  const k = `${TR.sec}|${TR.taps}|${TR.scr}|${TR.det}`; if (k === TR.sent) return; TR.sent = k;
+  stat("time", { sid: SID, sec: TR.sec, taps: TR.taps, scr: TR.scr, det: TR.det });
+}
+setInterval(sendTime, 30000);
+document.addEventListener("visibilitychange", () => { if (document.hidden) sendTime(); });
+addEventListener("pagehide", sendTime);
+checkAdmin(ls.get("zm_admin", ""), false); readAdminHash();
+setInterval(() => { if (!document.hidden && !document.querySelector("dialog[open]")) load(); }, 45000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>

@@ -5,7 +5,6 @@ The interface is in Polish.
 **Stack:** HTML and JavaScript, Netlify Functions.
 
 ## Run
-
     npm install
     npx netlify dev
 
